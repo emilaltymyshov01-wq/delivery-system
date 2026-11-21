@@ -1,0 +1,68 @@
+:root {
+    --bs-primary: #4f46e5;
+    --bs-primary-rgb: 79, 70, 229;
+    --bs-primary-text-emphasis: #3730a3;
+    --bs-primary-bg-subtle: #eef2ff;
+    --bs-primary-border-subtle: #c7d2fe;
+
+    --bs-secondary: #64748b;
+    --bs-secondary-rgb: 100, 116, 139;
+    --bs-secondary-text-emphasis: #334155;
+    --bs-secondary-bg-subtle: #f1f5f9;
+    --bs-secondary-border-subtle: #e2e8f0;
+
+    --bs-success: #16a34a;
+    --bs-success-rgb: 22, 163, 74;
+    --bs-success-text-emphasis: #15803d;
+    --bs-success-bg-subtle: #dcfce7;
+    --bs-success-border-subtle: #bbf7d0;
+
+    --bs-warning: #ea580c;
+    --bs-warning-rgb: 234, 88, 12;
+    --bs-warning-text-emphasis: #c2410c;
+    --bs-warning-bg-subtle: #ffedd5;
+    --bs-warning-border-subtle: #fed7aa;
+
+    --bs-danger: #dc2626;
+    --bs-danger-rgb: 220, 38, 38;
+    --bs-danger-text-emphasis: #b91c1c;
+    --bs-danger-bg-subtle: #fee2e2;
+    --bs-danger-border-subtle: #fecaca;
+
+    --bs-info: #0284c7;
+    --bs-info-rgb: 2, 132, 199;
+    --bs-info-text-emphasis: #0369a1;
+    --bs-info-bg-subtle: #e0f2fe;
+    --bs-info-border-subtle: #bae6fd;
+
+    --bs-dark: #111827;
+    --bs-dark-rgb: 17, 24, 39;
+
+    --bs-body-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --bs-body-color: #1e293b;
+    --bs-body-color-rgb: 30, 41, 59;
+    --bs-secondary-color: #64748b;
+    --bs-secondary-color-rgb: 100, 116, 139;
+    --bs-tertiary-bg: #f8fafc;
+    --bs-tertiary-bg-rgb: 248, 250, 252;
+    --bs-border-color: #e2e8f0;
+
+    --bs-link-color: #4f46e5;
+    --bs-link-color-rgb: 79, 70, 229;
+    --bs-link-hover-color: #4338ca;
+    --bs-link-hover-color-rgb: 67, 56, 202;
+
+    --bs-focus-ring-color: rgba(79, 70, 229, .2);
+
+    --bs-border-radius-sm: .375rem;
+    --bs-border-radius: .625rem;
+    --bs-border-radius-lg: 1rem;
+    --bs-border-radius-xl: 1.25rem;
+
+    --app-primary-hover: #4338ca;
+    --app-accent: #7c3aed;
+    --app-page-bg: #f4f6fb;
+    --app-header-gradient: linear-gradient(120deg, var(--bs-primary), var(--app-accent));
+    --app-shadow: 0 5px 20px rgba(15, 23, 42, .04);
+    --app-shadow-hover: 0 15px 35px rgba(15, 23, 42, .09);
+}

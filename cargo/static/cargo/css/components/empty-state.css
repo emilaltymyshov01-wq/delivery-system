@@ -1,0 +1,17 @@
+.app-empty-state {
+    text-align: center;
+    padding: 3.5rem 1rem;
+    color: var(--bs-secondary-color);
+}
+
+.app-empty-state i {
+    font-size: 3rem;
+    color: var(--bs-primary-border-subtle);
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.app-empty-state h5 {
+    color: var(--bs-secondary-text-emphasis);
+    font-weight: 700;
+}

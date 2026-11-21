@@ -8,27 +8,27 @@
 <div class="row g-4">
     <div class="col-lg-8">
         <div class="card">
-            <div class="card-header d-flex justify-content-between align-items-center">
+            <div class="card-header fw-semibold d-flex justify-content-between align-items-center">
                 <span><i class="bi bi-box-seam me-2 text-primary"></i>Новые заказы</span>
-                <span class="badge badge-soft badge-soft-primary">{{ new_orders|length }}</span>
+                <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis">{{ new_orders|length }}</span>
             </div>
             <div class="card-body p-4">
                 {% for order in new_orders %}
-                <div class="border rounded-4 p-3 p-md-4 {% if not forloop.last %}mb-3{% endif %}">
+                <div class="border rounded-3 p-3 p-md-4 {% if not forloop.last %}mb-3{% endif %}">
                     <div class="d-flex flex-column flex-md-row justify-content-between gap-2 mb-3">
                         <div>
-                            <div class="label-caps mb-1">Заказ №{{ order.id }}</div>
+                            <div class="app-label mb-1">Заказ №{{ order.id }}</div>
                             <h5 class="fw-bold mb-1 text-break">{{ order.name_order }}</h5>
-                            <div class="text-muted-soft small"><i class="bi bi-geo-alt me-1"></i>{{ order.delivery_address }}</div>
+                            <div class="text-body-secondary small"><i class="bi bi-geo-alt me-1"></i>{{ order.delivery_address }}</div>
                         </div>
-                        <div class="price text-md-end">{{ order.price }} сом</div>
+                        <div class="fs-4 fw-bold text-primary text-md-end">{{ order.price }} сом</div>
                     </div>
 
                     <form method="POST" action="{% url 'operators_page' %}" class="row g-2 align-items-end">
                         {% csrf_token %}
                         <input type="hidden" name="order_id" value="{{ order.id }}">
                         <div class="col-md">
-                            <label for="dispatcher_{{ order.id }}" class="form-label small mb-1">Диспетчер</label>
+                            <label for="dispatcher_{{ order.id }}" class="form-label fw-semibold small mb-1">Диспетчер</label>
                             <select name="dispatcher_id" id="dispatcher_{{ order.id }}" class="form-select" required>
                                 {% for dispatcher in dispatchers %}
                                 <option value="{{ dispatcher.id }}">{{ dispatcher.name_dispatcher }}</option>
@@ -39,7 +39,7 @@
                         </div>
 
                         <div class="col-md">
-                            <label for="driver_{{ order.id }}" class="form-label small mb-1">Водитель</label>
+                            <label for="driver_{{ order.id }}" class="form-label fw-semibold small mb-1">Водитель</label>
                             <select name="driver_id" id="driver_{{ order.id }}" class="form-select">
                                 {% for driver in drivers %}
                                 <option value="{{ driver.id }}">{{ driver.name_driver }}</option>
@@ -56,7 +56,7 @@
                     </form>
                 </div>
                 {% empty %}
-                <div class="empty-state">
+                <div class="app-empty-state">
                     <i class="bi bi-inbox"></i>
                     <h5>Новых заказов нет</h5>
                     <p class="mb-0">Все заказы уже распределены</p>
@@ -68,23 +68,23 @@
 
     <div class="col-lg-4">
         <div class="card">
-            <div class="card-header d-flex justify-content-between align-items-center">
+            <div class="card-header fw-semibold d-flex justify-content-between align-items-center">
                 <span><i class="bi bi-person-check me-2 text-primary"></i>Свободные водители</span>
-                <span class="badge badge-soft badge-soft-success">{{ drivers|length }}</span>
+                <span class="badge rounded-pill bg-success-subtle text-success-emphasis">{{ drivers|length }}</span>
             </div>
-            <ul class="list-group list-group-flush rounded-bottom-4">
+            <ul class="list-group list-group-flush rounded-bottom-3">
                 {% for driver in drivers %}
                 <li class="list-group-item d-flex align-items-center gap-3 px-4 py-3">
-                    <span class="avatar">{{ driver.name_driver|first|upper }}</span>
+                    <span class="app-avatar">{{ driver.name_driver|first|upper }}</span>
                     <div class="flex-grow-1">
                         <a href="{% url 'driver_detail' driver.pk %}" class="fw-bold text-decoration-none">{{ driver.name_driver }}</a>
-                        <div class="text-muted-soft small">ID #{{ driver.id }}</div>
+                        <div class="text-body-secondary small">ID #{{ driver.id }}</div>
                     </div>
-                    <span class="badge badge-soft badge-soft-success">Свободен</span>
+                    <span class="badge rounded-pill bg-success-subtle text-success-emphasis">Свободен</span>
                 </li>
                 {% empty %}
                 <li class="list-group-item">
-                    <div class="empty-state py-4">
+                    <div class="app-empty-state py-4">
                         <i class="bi bi-person-x"></i>
                         <h5>Свободных водителей нет</h5>
                     </div>

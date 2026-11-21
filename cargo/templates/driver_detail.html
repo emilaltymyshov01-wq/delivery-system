@@ -16,24 +16,24 @@
         <div class="card">
             <div class="card-body p-4">
                 <div class="d-flex align-items-center gap-3 mb-4">
-                    <span class="avatar avatar-lg">{{ driver.name_driver|first|upper }}</span>
+                    <span class="app-avatar app-avatar--lg">{{ driver.name_driver|first|upper }}</span>
                     <div>
                         <h4 class="fw-bold mb-1">{{ driver.name_driver }}</h4>
-                        <span class="badge badge-soft badge-soft-primary">Водитель</span>
+                        <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis">Водитель</span>
                     </div>
                 </div>
-                <div class="info-list">
-                    <div class="info-row">
-                        <span class="info-label">ID</span>
-                        <span class="info-value">#{{ driver.id }}</span>
+                <div class="app-info-list">
+                    <div class="app-info-list__row">
+                        <span class="app-info-list__label">ID</span>
+                        <span class="app-info-list__value">#{{ driver.id }}</span>
                     </div>
-                    <div class="info-row">
-                        <span class="info-label">Имя</span>
-                        <span class="info-value">{{ driver.name_driver }}</span>
+                    <div class="app-info-list__row">
+                        <span class="app-info-list__label">Имя</span>
+                        <span class="app-info-list__value">{{ driver.name_driver }}</span>
                     </div>
-                    <div class="info-row">
-                        <span class="info-label">Заказов</span>
-                        <span class="info-value">{{ orders|length }}</span>
+                    <div class="app-info-list__row">
+                        <span class="app-info-list__label">Заказов</span>
+                        <span class="app-info-list__value">{{ orders|length }}</span>
                     </div>
                 </div>
             </div>
@@ -42,9 +42,9 @@
 
     <div class="col-lg-8">
         <div class="card">
-            <div class="card-header"><i class="bi bi-box-seam me-2 text-primary"></i>Заказы водителя</div>
+            <div class="card-header fw-semibold"><i class="bi bi-box-seam me-2 text-primary"></i>Заказы водителя</div>
             <div class="table-responsive">
-                <table class="table table-app">
+                <table class="table table-hover app-table">
                     <thead>
                         <tr>
                             <th>№</th>
@@ -56,16 +56,16 @@
                     <tbody>
                         {% for order in orders %}
                         <tr>
-                            <td class="text-muted-soft">#{{ order.id }}</td>
+                            <td class="text-body-secondary">#{{ order.id }}</td>
                             <td>
                                 <a href="{% url 'order_detail' order.pk %}" class="fw-bold text-decoration-none">{{ order.name_order }}</a>
-                                <div class="text-muted-soft small">{{ order.delivery_address }}</div>
+                                <div class="text-body-secondary small">{{ order.delivery_address }}</div>
                             </td>
                             <td>
                                 {% if order.is_delivered %}
-                                <span class="badge badge-soft badge-soft-success">Доставлен</span>
+                                <span class="badge rounded-pill bg-success-subtle text-success-emphasis">Доставлен</span>
                                 {% else %}
-                                <span class="badge badge-soft badge-soft-warning">В пути</span>
+                                <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis">В пути</span>
                                 {% endif %}
                             </td>
                             <td class="text-end">
@@ -83,7 +83,7 @@
                         {% empty %}
                         <tr>
                             <td colspan="4">
-                                <div class="empty-state">
+                                <div class="app-empty-state">
                                     <i class="bi bi-inbox"></i>
                                     <h5>Заказов нет</h5>
                                     <p class="mb-0">У этого водителя пока нет заказов</p>

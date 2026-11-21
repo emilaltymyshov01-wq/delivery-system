@@ -16,10 +16,10 @@
         <div class="card">
             <div class="card-body p-4 p-md-5">
                 <div class="d-flex align-items-center gap-3 mb-4">
-                    <div class="icon-box icon-primary"><i class="bi bi-box-seam"></i></div>
+                    <div class="app-icon-box bg-primary-subtle text-primary"><i class="bi bi-box-seam"></i></div>
                     <div>
                         <h5 class="fw-bold mb-0">Информация о заказе</h5>
-                        <div class="text-muted-soft small">Укажите необходимые данные для доставки</div>
+                        <div class="text-body-secondary small">Укажите необходимые данные для доставки</div>
                     </div>
                 </div>
 
@@ -34,7 +34,7 @@
                     {% csrf_token %}
 
                     <div class="mb-3">
-                        <label for="name_order" class="form-label">Название заказа</label>
+                        <label for="name_order" class="form-label fw-semibold">Название заказа</label>
                         <div class="input-group">
                             <span class="input-group-text"><i class="bi bi-bag"></i></span>
                             <input type="text" id="name_order" name="name_order" class="form-control" placeholder="Например, новый смартфон" value="{{ request.POST.name_order|default:'' }}" required>
@@ -42,7 +42,7 @@
                     </div>
 
                     <div class="mb-3">
-                        <label for="price" class="form-label">Стоимость заказа</label>
+                        <label for="price" class="form-label fw-semibold">Стоимость заказа</label>
                         <div class="input-group">
                             <span class="input-group-text"><i class="bi bi-cash-coin"></i></span>
                             <input type="number" id="price" name="price" class="form-control" placeholder="Введите стоимость" value="{{ request.POST.price|default:'' }}" min="0" step="1" required>
@@ -51,7 +51,7 @@
                     </div>
 
                     <div class="mb-4">
-                        <label for="delivery_address" class="form-label">Адрес доставки</label>
+                        <label for="delivery_address" class="form-label fw-semibold">Адрес доставки</label>
                         <div class="input-group">
                             <span class="input-group-text align-items-start pt-2"><i class="bi bi-geo-alt"></i></span>
                             <textarea id="delivery_address" name="delivery_address" class="form-control" rows="3" placeholder="Улица, дом, квартира..." required>{{ request.POST.delivery_address|default:'' }}</textarea>
@@ -63,7 +63,7 @@
                     </button>
                 </form>
 
-                <div class="text-center text-muted-soft small mt-3">
+                <div class="text-center text-body-secondary small mt-3">
                     <i class="bi bi-shield-lock me-1"></i>Данные используются только для оформления заказа
                 </div>
             </div>

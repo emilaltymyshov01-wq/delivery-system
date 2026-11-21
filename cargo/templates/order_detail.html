@@ -17,42 +17,42 @@
             <div class="card-body p-4">
                 <div class="d-flex justify-content-between align-items-start mb-4">
                     <div>
-                        <div class="label-caps mb-1">Заказ №{{ order.pk }}</div>
+                        <div class="app-label mb-1">Заказ №{{ order.pk }}</div>
                         <h3 class="fw-bold mb-2 text-break">{{ order.name_order }}</h3>
                         {% if order.is_delivered %}
-                        <span class="badge badge-soft badge-soft-success"><i class="bi bi-check2-circle me-1"></i>Доставлен</span>
+                        <span class="badge rounded-pill bg-success-subtle text-success-emphasis"><i class="bi bi-check2-circle me-1"></i>Доставлен</span>
                         {% elif order.driver %}
-                        <span class="badge badge-soft badge-soft-warning"><i class="bi bi-truck me-1"></i>В пути</span>
+                        <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis"><i class="bi bi-truck me-1"></i>В пути</span>
                         {% else %}
-                        <span class="badge badge-soft badge-soft-secondary"><i class="bi bi-hourglass-split me-1"></i>Ожидает назначения</span>
+                        <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis"><i class="bi bi-hourglass-split me-1"></i>Ожидает назначения</span>
                         {% endif %}
                     </div>
-                    <div class="icon-box icon-primary"><i class="bi bi-bag"></i></div>
+                    <div class="app-icon-box bg-primary-subtle text-primary"><i class="bi bi-bag"></i></div>
                 </div>
 
-                <div class="soft-box mb-4">
-                    <div class="label-caps mb-1">Стоимость заказа</div>
-                    <div class="price">{{ order.price }} сом</div>
+                <div class="bg-body-tertiary rounded-3 p-3 small text-body-secondary mb-4">
+                    <div class="app-label mb-1">Стоимость заказа</div>
+                    <div class="fs-4 fw-bold text-primary">{{ order.price }} сом</div>
                 </div>
 
                 <h6 class="fw-bold mb-2"><i class="bi bi-clipboard me-2 text-primary"></i>Основная информация</h6>
-                <div class="info-list mb-4">
-                    <div class="info-row">
-                        <span class="info-label">Номер заказа</span>
-                        <span class="info-value">#{{ order.pk }}</span>
+                <div class="app-info-list mb-4">
+                    <div class="app-info-list__row">
+                        <span class="app-info-list__label">Номер заказа</span>
+                        <span class="app-info-list__value">#{{ order.pk }}</span>
                     </div>
-                    <div class="info-row">
-                        <span class="info-label">Дата создания</span>
-                        <span class="info-value">{{ order.creation_date|date:"d.m.Y H:i"|default:"—" }}</span>
+                    <div class="app-info-list__row">
+                        <span class="app-info-list__label">Дата создания</span>
+                        <span class="app-info-list__value">{{ order.creation_date|date:"d.m.Y H:i"|default:"—" }}</span>
                     </div>
-                    <div class="info-row">
-                        <span class="info-label">Дата завершения</span>
-                        <span class="info-value">{{ order.finish_date|date:"d.m.Y H:i"|default:"—" }}</span>
+                    <div class="app-info-list__row">
+                        <span class="app-info-list__label">Дата завершения</span>
+                        <span class="app-info-list__value">{{ order.finish_date|date:"d.m.Y H:i"|default:"—" }}</span>
                     </div>
                 </div>
 
-                <div class="soft-box">
-                    <div class="label-caps mb-1"><i class="bi bi-geo-alt me-1"></i>Адрес доставки</div>
+                <div class="bg-body-tertiary rounded-3 p-3 small text-body-secondary">
+                    <div class="app-label mb-1"><i class="bi bi-geo-alt me-1"></i>Адрес доставки</div>
                     <div class="text-body">{{ order.delivery_address }}</div>
                 </div>
             </div>
@@ -61,38 +61,38 @@
 
     <div class="col-lg-5">
         <div class="card h-100">
-            <div class="card-header"><i class="bi bi-people me-2 text-primary"></i>Участники заказа</div>
+            <div class="card-header fw-semibold"><i class="bi bi-people me-2 text-primary"></i>Участники заказа</div>
             <div class="card-body p-4">
                 <div class="d-flex align-items-center gap-3 mb-4">
-                    <div class="icon-box icon-success"><i class="bi bi-person"></i></div>
+                    <div class="app-icon-box bg-success-subtle text-success"><i class="bi bi-person"></i></div>
                     <div>
-                        <div class="label-caps">Клиент</div>
+                        <div class="app-label">Клиент</div>
                         {% if order.client %}
                         <a href="{% url 'client_detail' order.client.pk %}" class="fw-bold text-decoration-none">{{ order.client.name_client }}</a>
                         {% else %}
-                        <div class="fw-bold text-muted-soft">Не назначен</div>
+                        <div class="fw-bold text-body-secondary">Не назначен</div>
                         {% endif %}
                     </div>
                 </div>
                 <div class="d-flex align-items-center gap-3 mb-4">
-                    <div class="icon-box icon-info"><i class="bi bi-truck"></i></div>
+                    <div class="app-icon-box bg-info-subtle text-info"><i class="bi bi-truck"></i></div>
                     <div>
-                        <div class="label-caps">Водитель</div>
+                        <div class="app-label">Водитель</div>
                         {% if order.driver %}
                         <a href="{% url 'driver_detail' order.driver.pk %}" class="fw-bold text-decoration-none">{{ order.driver.name_driver }}</a>
                         {% else %}
-                        <div class="fw-bold text-muted-soft">Не назначен</div>
+                        <div class="fw-bold text-body-secondary">Не назначен</div>
                         {% endif %}
                     </div>
                 </div>
                 <div class="d-flex align-items-center gap-3">
-                    <div class="icon-box icon-warning"><i class="bi bi-headset"></i></div>
+                    <div class="app-icon-box bg-warning-subtle text-warning"><i class="bi bi-headset"></i></div>
                     <div>
-                        <div class="label-caps">Диспетчер</div>
+                        <div class="app-label">Диспетчер</div>
                         {% if order.dispatcher %}
                         <a href="{% url 'dispatcher_detail' order.dispatcher.pk %}" class="fw-bold text-decoration-none">{{ order.dispatcher.name_dispatcher }}</a>
                         {% else %}
-                        <div class="fw-bold text-muted-soft">Не назначен</div>
+                        <div class="fw-bold text-body-secondary">Не назначен</div>
                         {% endif %}
                     </div>
                 </div>

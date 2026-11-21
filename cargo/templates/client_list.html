@@ -6,25 +6,25 @@
 
 {% block content %}
 <div class="card mb-4">
-    <div class="toolbar">
-        <h2>Список клиентов</h2>
-        <div class="text-muted-soft small">Всего: {{ clients|length }}</div>
+    <div class="card-body px-4 py-3">
+        <h2 class="h5 fw-bold mb-1">Список клиентов</h2>
+        <div class="text-body-secondary small">Всего: {{ clients|length }}</div>
     </div>
 </div>
 
 <div class="row g-4">
     {% for client in clients %}
     <div class="col-md-6 col-lg-4">
-        <div class="card card-hover h-100">
+        <div class="card app-card-hover h-100">
             <div class="card-body p-4 d-flex flex-column">
                 <div class="d-flex align-items-center gap-3 mb-4">
-                    <span class="avatar">{{ client.name_client|first|upper }}</span>
+                    <span class="app-avatar">{{ client.name_client|first|upper }}</span>
                     <div>
                         <h5 class="fw-bold mb-0">{{ client.name_client }}</h5>
-                        <div class="label-caps mt-1">Клиент №{{ client.pk }}</div>
+                        <div class="app-label mt-1">Клиент №{{ client.pk }}</div>
                     </div>
                 </div>
-                <a href="{% url 'client_detail' client.pk %}" class="btn btn-soft w-100 mt-auto">
+                <a href="{% url 'client_detail' client.pk %}" class="btn app-btn-soft w-100 mt-auto">
                     Подробнее<i class="bi bi-arrow-right ms-2"></i>
                 </a>
             </div>
@@ -33,7 +33,7 @@
     {% empty %}
     <div class="col-12">
         <div class="card">
-            <div class="empty-state">
+            <div class="app-empty-state">
                 <i class="bi bi-people"></i>
                 <h5>Клиентов пока нет</h5>
                 <p class="mb-0">Зарегистрированные клиенты появятся здесь</p>

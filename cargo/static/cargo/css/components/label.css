@@ -1,0 +1,7 @@
+.app-label {
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+    color: var(--bs-secondary-color);
+}

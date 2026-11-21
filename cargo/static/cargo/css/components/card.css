@@ -1,0 +1,8 @@
+.app-card-hover {
+    transition: transform .25s, box-shadow .25s;
+}
+
+.app-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--app-shadow-hover);
+}

@@ -1,0 +1,27 @@
+.app-table {
+    --bs-table-hover-bg: var(--bs-primary-bg-subtle);
+    --bs-table-hover-color: var(--bs-body-color);
+    margin-bottom: 0;
+}
+
+.app-table thead th {
+    background-color: var(--bs-tertiary-bg);
+    color: var(--bs-secondary-color);
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    border-bottom: none;
+    padding: 1rem 1.5rem;
+}
+
+.app-table tbody td {
+    padding: 1rem 1.5rem;
+    vertical-align: middle;
+    border-color: var(--bs-secondary-bg-subtle);
+    font-size: .9rem;
+}
+
+.app-table tbody tr:last-child td {
+    border-bottom: none;
+}

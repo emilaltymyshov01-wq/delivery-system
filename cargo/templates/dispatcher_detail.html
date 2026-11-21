@@ -16,20 +16,20 @@
         <div class="card">
             <div class="card-body p-4">
                 <div class="d-flex align-items-center gap-3 mb-4">
-                    <span class="avatar avatar-lg">{{ dispatcher.name_dispatcher|first|upper }}</span>
+                    <span class="app-avatar app-avatar--lg">{{ dispatcher.name_dispatcher|first|upper }}</span>
                     <div>
                         <h4 class="fw-bold mb-1">{{ dispatcher.name_dispatcher }}</h4>
-                        <span class="badge badge-soft badge-soft-primary">Диспетчер</span>
+                        <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis">Диспетчер</span>
                     </div>
                 </div>
-                <div class="info-list">
-                    <div class="info-row">
-                        <span class="info-label">ID</span>
-                        <span class="info-value">#{{ dispatcher.id }}</span>
+                <div class="app-info-list">
+                    <div class="app-info-list__row">
+                        <span class="app-info-list__label">ID</span>
+                        <span class="app-info-list__value">#{{ dispatcher.id }}</span>
                     </div>
-                    <div class="info-row">
-                        <span class="info-label">Заказов</span>
-                        <span class="info-value">{{ orders|length }}</span>
+                    <div class="app-info-list__row">
+                        <span class="app-info-list__label">Заказов</span>
+                        <span class="app-info-list__value">{{ orders|length }}</span>
                     </div>
                 </div>
             </div>
@@ -38,9 +38,9 @@
 
     <div class="col-lg-8">
         <div class="card">
-            <div class="card-header"><i class="bi bi-box-seam me-2 text-primary"></i>Заказы диспетчера</div>
+            <div class="card-header fw-semibold"><i class="bi bi-box-seam me-2 text-primary"></i>Заказы диспетчера</div>
             <div class="table-responsive">
-                <table class="table table-app">
+                <table class="table table-hover app-table">
                     <thead>
                         <tr>
                             <th>№</th>
@@ -52,24 +52,24 @@
                     <tbody>
                         {% for order in orders %}
                         <tr>
-                            <td class="text-muted-soft">#{{ order.id }}</td>
+                            <td class="text-body-secondary">#{{ order.id }}</td>
                             <td>
                                 <a href="{% url 'order_detail' order.pk %}" class="fw-bold text-decoration-none">{{ order.name_order }}</a>
-                                <div class="text-muted-soft small">{{ order.price }} сом</div>
+                                <div class="text-body-secondary small">{{ order.price }} сом</div>
                             </td>
                             <td>{{ order.driver|default:"Не назначен" }}</td>
                             <td>
                                 {% if order.is_delivered %}
-                                <span class="badge badge-soft badge-soft-success">Доставлен</span>
+                                <span class="badge rounded-pill bg-success-subtle text-success-emphasis">Доставлен</span>
                                 {% else %}
-                                <span class="badge badge-soft badge-soft-warning">В работе</span>
+                                <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis">В работе</span>
                                 {% endif %}
                             </td>
                         </tr>
                         {% empty %}
                         <tr>
                             <td colspan="4">
-                                <div class="empty-state">
+                                <div class="app-empty-state">
                                     <i class="bi bi-inbox"></i>
                                     <h5>Заказов нет</h5>
                                     <p class="mb-0">Этот диспетчер пока не обработал ни одного заказа</p>
