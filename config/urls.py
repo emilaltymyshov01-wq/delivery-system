@@ -23,7 +23,7 @@ from cargo.views import order_list, order_detail, order_create, operators_page, 
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', base),
+    path('', base, name='home'),
 
     path('drivers/', driver_list, name='driver_list'),
     path('drivers/<int:pk>/', driver_detail, name='driver_detail'),

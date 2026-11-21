@@ -4,7 +4,7 @@ from .models import Driver, Dispatcher, Client, Order
 
 
 def base(request):
-    return render(request, 'base.html')
+    return render(request, 'home.html')
 
 
 def driver_list(request):
@@ -106,7 +106,8 @@ def operators_page(request):
 
         context = {
             "new_orders": new_orders,
-            "drivers": drivers
+            "drivers": drivers,
+            "dispatchers": Dispatcher.objects.all()
         }
 
         return render(request, "operators.html", context)
@@ -153,15 +154,17 @@ def operators_page(request):
     
     
 def complete_order(request):
-    if request.method == "POST":
-        order_id = request.POST.get('order_id') 
-        order = Order.objects.get(id = order_id)
-        order.is_delivered = True
-        order.save()
-        
-        driver = order.driver
-        
-        return render(request, "driver_detail.html", context= { 'driver': driver})
+    if request.method != "POST":
+        return redirect('order_list')
+
+    order = get_object_or_404(Order, id=request.POST.get('order_id'))
+    order.is_delivered = True
+    order.finish_date = timezone.now()
+    order.save()
+
+    if order.driver:
+        return redirect('driver_detail', pk=order.driver.pk)
+    return redirect('order_detail', pk=order.pk)
         
         
 

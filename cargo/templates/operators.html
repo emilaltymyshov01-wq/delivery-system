@@ -1,173 +1,97 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Страница диспетчера</title>
+{% extends 'base.html' %}
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f4f4;
-            padding: 30px;
-        }
+{% block title %}Панель диспетчера{% endblock %}
+{% block page_title %}Панель диспетчера{% endblock %}
+{% block page_subtitle %}Назначайте новые заказы свободным водителям{% endblock %}
 
-        h1, h2 {
-            color: #333;
-        }
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-box-seam me-2 text-primary"></i>Новые заказы</span>
+                <span class="badge badge-soft badge-soft-primary">{{ new_orders|length }}</span>
+            </div>
+            <div class="card-body p-4">
+                {% for order in new_orders %}
+                <div class="border rounded-4 p-3 p-md-4 {% if not forloop.last %}mb-3{% endif %}">
+                    <div class="d-flex flex-column flex-md-row justify-content-between gap-2 mb-3">
+                        <div>
+                            <div class="label-caps mb-1">Заказ №{{ order.id }}</div>
+                            <h5 class="fw-bold mb-1 text-break">{{ order.name_order }}</h5>
+                            <div class="text-muted-soft small"><i class="bi bi-geo-alt me-1"></i>{{ order.delivery_address }}</div>
+                        </div>
+                        <div class="price text-md-end">{{ order.price }} сом</div>
+                    </div>
 
-        .container {
-            max-width: 900px;
-            margin: auto;
-        }
+                    <form method="POST" action="{% url 'operators_page' %}" class="row g-2 align-items-end">
+                        {% csrf_token %}
+                        <input type="hidden" name="order_id" value="{{ order.id }}">
+                        <div class="col-md">
+                            <label for="dispatcher_{{ order.id }}" class="form-label small mb-1">Диспетчер</label>
+                            <select name="dispatcher_id" id="dispatcher_{{ order.id }}" class="form-select" required>
+                                {% for dispatcher in dispatchers %}
+                                <option value="{{ dispatcher.id }}">{{ dispatcher.name_dispatcher }}</option>
+                                {% empty %}
+                                <option value="" disabled selected>Нет диспетчеров</option>
+                                {% endfor %}
+                            </select>
+                        </div>
 
-        .order {
-            background: white;
-            padding: 20px;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px #ccc;
-        }
-
-        select, button {
-            padding: 10px;
-            margin-top: 10px;
-        }
-
-        select {
-            width: 250px;
-        }
-
-        button {
-            background: #218838;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #176b2c;
-        }
-
-        .empty {
-            color: gray;
-        }
-    </style>
-</head>
-
-<body>
-
-<div class="container">
-
-    <h1>Панель диспетчера</h1>
-
-    <h2>Новые заказы</h2>
-
-    {% for order in new_orders %}
-
-        <div class="order">
-
-            <h3>Заказ №{{ order.id }}</h3>
-
-            <p>
-                <b>Название:</b>
-                {{ order.name_order }}
-            </p>
-
-            <p>
-                <b>Цена:</b>
-                {{ order.price }} сом
-            </p>
-
-            <p>
-                <b>Адрес доставки:</b>
-                {{ order.delivery_address }}
-            </p>
-
-            <form method="POST" action="{% url 'operators_page' %}">
-
-                {% csrf_token %}
-
-                <input
-                    type="hidden"
-                    name="order_id"
-                    value="{{ order.id }}"
-                >
-
-                <input
-                    type="hidden"
-                    name="dispatcher_id"
-                    value="1"
-                >
-
-                <label>Выберите водителя:</label>
-
-                <br>
-
-                <select name="driver_id">
-
-                    {% if not drivers %}
-                      <option disabled="true">Свободных водителей нету</option>
-                    {% endif %}
-
-
-                    {% for driver in drivers %}
-
-                        <option value="{{ driver.id }}">
-                            {{ driver.name_driver }}
-                        </option>
-
-                    {% endfor %}
-
-                </select>
-
-                <br>
-
-                <button type="submit">
-                    Назначить заказ
-                </button>
-
-            </form>
-
+                        <div class="col-md">
+                            <label for="driver_{{ order.id }}" class="form-label small mb-1">Водитель</label>
+                            <select name="driver_id" id="driver_{{ order.id }}" class="form-select">
+                                {% for driver in drivers %}
+                                <option value="{{ driver.id }}">{{ driver.name_driver }}</option>
+                                {% empty %}
+                                <option value="" disabled selected>Свободных водителей нет</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-auto">
+                            <button type="submit" class="btn btn-primary w-100" {% if not dispatchers %}disabled{% endif %}>
+                                <i class="bi bi-send-check me-1"></i>Назначить заказ
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                {% empty %}
+                <div class="empty-state">
+                    <i class="bi bi-inbox"></i>
+                    <h5>Новых заказов нет</h5>
+                    <p class="mb-0">Все заказы уже распределены</p>
+                </div>
+                {% endfor %}
+            </div>
         </div>
+    </div>
 
-    {% empty %}
-
-        <p class="empty">
-            Новых заказов пока нет.
-        </p>
-
-    {% endfor %}
-
-
-    <h2>Свободные водители</h2>
-
-    {% for driver in drivers %}
-
-        <div class="order">
-
-            <p>
-                <b>Водитель:</b>
-                {{ driver.name_driver }}
-            </p>
-
-            <p>
-                <b>ID:</b>
-                {{ driver.id }}
-            </p>
-
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-person-check me-2 text-primary"></i>Свободные водители</span>
+                <span class="badge badge-soft badge-soft-success">{{ drivers|length }}</span>
+            </div>
+            <ul class="list-group list-group-flush rounded-bottom-4">
+                {% for driver in drivers %}
+                <li class="list-group-item d-flex align-items-center gap-3 px-4 py-3">
+                    <span class="avatar">{{ driver.name_driver|first|upper }}</span>
+                    <div class="flex-grow-1">
+                        <a href="{% url 'driver_detail' driver.pk %}" class="fw-bold text-decoration-none">{{ driver.name_driver }}</a>
+                        <div class="text-muted-soft small">ID #{{ driver.id }}</div>
+                    </div>
+                    <span class="badge badge-soft badge-soft-success">Свободен</span>
+                </li>
+                {% empty %}
+                <li class="list-group-item">
+                    <div class="empty-state py-4">
+                        <i class="bi bi-person-x"></i>
+                        <h5>Свободных водителей нет</h5>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
         </div>
-
-    {% empty %}
-
-        <p class="empty">
-            Свободных водителей нет.
-        </p>
-
-    {% endfor %}
-
+    </div>
 </div>
-
-</body>
-</html>
+{% endblock %}

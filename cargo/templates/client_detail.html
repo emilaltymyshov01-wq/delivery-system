@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ client.name_client }}{% endblock %}
+{% block page_title %}Информация о клиенте{% endblock %}
+{% block page_subtitle %}Профиль клиента и история его заказов{% endblock %}
+
+{% block page_actions %}
+<a href="{% url 'client_list' %}" class="btn btn-light">
+    <i class="bi bi-arrow-left me-1"></i>К списку клиентов
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <span class="avatar avatar-lg">{{ client.name_client|first|upper }}</span>
+                    <div>
+                        <h4 class="fw-bold mb-1">{{ client.name_client }}</h4>
+                        <span class="badge badge-soft badge-soft-primary">Клиент</span>
+                    </div>
+                </div>
+                <div class="info-list">
+                    <div class="info-row">
+                        <span class="info-label">ID</span>
+                        <span class="info-value">#{{ client.id }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Заказов</span>
+                        <span class="info-value">{{ orders|length }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header"><i class="bi bi-box-seam me-2 text-primary"></i>Заказы клиента</div>
+            <div class="table-responsive">
+                <table class="table table-app">
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Заказ</th>
+                            <th>Создан</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                        <tr>
+                            <td class="text-muted-soft">#{{ order.id }}</td>
+                            <td>
+                                <a href="{% url 'order_detail' order.pk %}" class="fw-bold text-decoration-none">{{ order.name_order }}</a>
+                                <div class="text-muted-soft small">{{ order.price }} сом</div>
+                            </td>
+                            <td>{{ order.creation_date|date:"d.m.Y H:i"|default:"—" }}</td>
+                            <td>
+                                {% if order.is_delivered %}
+                                <span class="badge badge-soft badge-soft-success">Доставлен</span>
+                                {% else %}
+                                <span class="badge badge-soft badge-soft-warning">В работе</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4">
+                                <div class="empty-state">
+                                    <i class="bi bi-inbox"></i>
+                                    <h5>Заказов нет</h5>
+                                    <p class="mb-0">У этого клиента пока нет заказов</p>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

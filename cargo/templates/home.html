@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block page_actions %}
+<a href="{% url 'order_create' %}" class="btn btn-light">
+    <i class="bi bi-plus-lg me-1"></i>Создать заказ
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-sm-6 col-lg-4">
+        <a href="{% url 'order_list' %}" class="card card-hover h-100 text-decoration-none text-reset">
+            <div class="card-body p-4 d-flex align-items-center gap-3">
+                <div class="icon-box icon-primary"><i class="bi bi-box-seam"></i></div>
+                <div>
+                    <h5 class="fw-bold mb-1">Заказы</h5>
+                    <div class="text-muted-soft small">Активные заказы и их статус</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <a href="{% url 'operators_page' %}" class="card card-hover h-100 text-decoration-none text-reset">
+            <div class="card-body p-4 d-flex align-items-center gap-3">
+                <div class="icon-box icon-warning"><i class="bi bi-headset"></i></div>
+                <div>
+                    <h5 class="fw-bold mb-1">Панель диспетчера</h5>
+                    <div class="text-muted-soft small">Назначение заказов водителям</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <a href="{% url 'order_create' %}" class="card card-hover h-100 text-decoration-none text-reset">
+            <div class="card-body p-4 d-flex align-items-center gap-3">
+                <div class="icon-box icon-success"><i class="bi bi-plus-circle"></i></div>
+                <div>
+                    <h5 class="fw-bold mb-1">Новый заказ</h5>
+                    <div class="text-muted-soft small">Оформить заказ на доставку</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <a href="{% url 'driver_list' %}" class="card card-hover h-100 text-decoration-none text-reset">
+            <div class="card-body p-4 d-flex align-items-center gap-3">
+                <div class="icon-box icon-info"><i class="bi bi-person-badge"></i></div>
+                <div>
+                    <h5 class="fw-bold mb-1">Водители</h5>
+                    <div class="text-muted-soft small">Список водителей и их заказы</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <a href="{% url 'dispatcher_list' %}" class="card card-hover h-100 text-decoration-none text-reset">
+            <div class="card-body p-4 d-flex align-items-center gap-3">
+                <div class="icon-box icon-primary"><i class="bi bi-person-workspace"></i></div>
+                <div>
+                    <h5 class="fw-bold mb-1">Диспетчеры</h5>
+                    <div class="text-muted-soft small">Сотрудники, распределяющие заказы</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <a href="{% url 'client_list' %}" class="card card-hover h-100 text-decoration-none text-reset">
+            <div class="card-body p-4 d-flex align-items-center gap-3">
+                <div class="icon-box icon-success"><i class="bi bi-people"></i></div>
+                <div>
+                    <h5 class="fw-bold mb-1">Клиенты</h5>
+                    <div class="text-muted-soft small">Заказчики и история их заказов</div>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+{% endblock %}
