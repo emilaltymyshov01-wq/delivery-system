@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Searh order</title>
+</head>
+<body>
+    <h1>Поиск заказов</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="search" name="search">
+        <button type="submit">Найти</button>
+    </form>
+    <h1>Найденные заказы</h1>
+    {{ Error }}
+    {% for s in orders %}
+        <p> Имя: {{ s.name_order }}</p>
+        <p> Цена: {{ s.price }}</p>
+        <p> Адрес доставки: {{ s.delivery_address }}</p>
+        <br>
+    {%endfor%}    
+</body>
+</html>

@@ -159,15 +159,41 @@ def complete_order(request):
 
     order = get_object_or_404(Order, id=request.POST.get('order_id'))
     order.is_delivered = True
+    order.driver = None
     order.finish_date = timezone.now()
     order.save()
 
     if order.driver:
         return redirect('driver_detail', pk=order.driver.pk)
     return redirect('order_detail', pk=order.pk)
-        
-        
 
+
+def register(request):
+    if request.method == "GET":    
+        return render(request, "register.html")
+    
+    elif request.method == "POST":
+        name = request.POST.get("name")
+        login = request.POST.get("login")
+        password = request.POST.get("password")
+        
+        print(name, login, password)
+        return render(request, "register.html")
+    
+    
+def search(request):
+    
+    if request.method == "GET":
+        return render(request, "search.html")   
+    
+    elif request.method == "POST":
+        search1 = request.POST.get("search")
+        if search1 == "":
+            return render(request, "search.html", {'Error': 'Введите поиск'}) 
+        orders = Order.objects.filter(name_order__icontains = search1)
+        if not orders:
+            return render(request, "search.html", {'Error': 'Таких заказов нет!'}) 
+        return render(request, "search.html", {'orders': orders}) 
 
 
 # Create your views here.
