@@ -1,18 +1,165 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register</title>
-</head>
-<body>
-    <form action="/register/" method="POST">
-        {% csrf_token %}
-        <input type="text" name="name">
-        <input type="text" name="login">  
-        <input type="text" name="password">
-        <button type="submit">Зарегестрироваться</button>      
-    </form> 
-    
-</body>
-</html>
+
+{% extends 'base.html' %}
+
+{% block title %}Поиск заказов{% endblock %}
+{% block page_title %}Поиск заказов{% endblock %}
+{% block page_subtitle %}Найдите нужный заказ по его названию{% endblock %}
+
+{% block content %}
+
+<!-- Форма поиска -->
+<div class="card mb-4">
+    <div class="card-body p-4">
+
+        <h5 class="fw-bold mb-3">
+            <i class="bi bi-search text-primary me-2"></i>
+            Поиск заказа
+        </h5>
+
+        <form method="POST" action="{% url 'search' %}">
+            {% csrf_token %}
+
+            <div class="input-group input-group-lg">
+                <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Введите название заказа..."
+                    required
+                >
+
+                <button type="submit" class="btn btn-primary px-4">
+                    <i class="bi bi-search me-1"></i>
+                    Найти
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+
+<!-- Ошибка поиска -->
+{% if Error %}
+<div class="alert alert-warning d-flex align-items-center mb-4" role="alert">
+    <i class="bi bi-exclamation-circle-fill me-2 fs-5"></i>
+    <div>{{ Error }}</div>
+</div>
+{% endif %}
+
+
+<!-- Найденные заказы -->
+{% if orders %}
+
+<div class="card mb-4">
+    <div class="card-body px-4 py-3">
+        <h2 class="h5 fw-bold mb-1">
+            Результаты поиска
+        </h2>
+        <div class="text-body-secondary small">
+            Найдено заказов: {{ orders|length }}
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+
+    {% for order in orders %}
+
+    <div class="col-md-6 col-xl-4">
+
+        <div class="card app-card-hover h-100">
+
+            <div class="card-body p-4 d-flex flex-column">
+
+                <div class="d-flex justify-content-between align-items-start mb-3">
+
+                    <div>
+                        <div class="app-label mb-1">
+                            Заказ №{{ order.pk }}
+                        </div>
+
+                        <h5 class="fw-bold mb-0 text-break">
+                            {{ order.name_order }}
+                        </h5>
+                    </div>
+
+                    <div class="app-icon-box bg-primary-subtle text-primary">
+                        <i class="bi bi-bag"></i>
+                    </div>
+
+                </div>
+
+                <div class="fs-4 fw-bold text-primary mb-3">
+                    {{ order.price }} сом
+                </div>
+
+                <div class="bg-body-tertiary rounded-3 p-3 small text-body-secondary mb-3">
+                    <i class="bi bi-geo-alt me-1"></i>
+                    {{ order.delivery_address }}
+                </div>
+
+                <div class="app-info-list mb-3">
+
+                    <div class="app-info-list__row">
+                        <span class="app-info-list__label">
+                            <i class="bi bi-person me-1"></i>
+                            Клиент
+                        </span>
+                        <span class="app-info-list__value">
+                            {{ order.client|default:"Не назначен" }}
+                        </span>
+                    </div>
+
+                    <div class="app-info-list__row">
+                        <span class="app-info-list__label">
+                            <i class="bi bi-truck me-1"></i>
+                            Водитель
+                        </span>
+                        <span class="app-info-list__value">
+                            {{ order.driver|default:"Не назначен" }}
+                        </span>
+                    </div>
+
+                    <div class="app-info-list__row">
+                        <span class="app-info-list__label">
+                            <i class="bi bi-headset me-1"></i>
+                            Диспетчер
+                        </span>
+                        <span class="app-info-list__value">
+                            {{ order.dispatcher.name_dispatcher|default:"Не назначен" }}
+                        </span>
+                    </div>
+
+                    <div class="app-info-list__row">
+                        <span class="app-info-list__label">
+                            <i class="bi bi-calendar3 me-1"></i>
+                            Создан
+                        </span>
+                        <span class="app-info-list__value">
+                            {{ order.creation_date|date:"d.m.Y H:i"|default:"—" }}
+                        </span>
+                    </div>
+
+                </div>
+
+                <a href="{% url 'order_detail' order.pk %}"
+                   class="btn app-btn-soft w-100 mt-auto">
+
+                    Посмотреть заказ
+                    <i class="bi bi-arrow-right ms-2"></i>
+
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+{% endblock %}

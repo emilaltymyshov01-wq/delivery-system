@@ -6,20 +6,142 @@
     <title>Searh order</title>
 </head>
 <body>
-    <h1>Поиск заказов</h1>
+  
+{% extends 'base.html' %}
 
-    <form method="post">
-        {% csrf_token %}
-        <input type="search" name="search">
-        <button type="submit">Найти</button>
-    </form>
-    <h1>Найденные заказы</h1>
-    {{ Error }}
+{% block title %}Найденные заказы{% endblock %}
+{% block page_title %}Найденные заказы{% endblock %}
+{% block page_subtitle %}Результаты поиска заказов{% endblock %}
+
+{% block content %}
+
+{% if Error %}
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body text-center py-5">
+        <div class="mb-3">
+            <i class="bi bi-exclamation-circle text-warning"
+               style="font-size: 55px;"></i>
+        </div>
+        <h4 class="fw-bold mb-2">Заказы не найдены</h4>
+        <p class="text-body-secondary mb-0">{{ Error }}</p>
+    </div>
+</div>
+
+{% elif orders %}
+
+<div class="card mb-4 border-0 shadow-sm">
+    <div class="card-body px-4 py-3">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="fw-bold mb-1">Результаты поиска</h5>
+                <p class="text-body-secondary small mb-0">
+                    Найдено заказов: {{ orders|length }}
+                </p>
+            </div>
+
+            <div class="app-icon-box bg-primary-subtle text-primary">
+                <i class="bi bi-box-seam"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+
     {% for s in orders %}
-        <p> Имя: {{ s.name_order }}</p>
-        <p> Цена: {{ s.price }}</p>
-        <p> Адрес доставки: {{ s.delivery_address }}</p>
-        <br>
-    {%endfor%}    
-</body>
-</html>
+
+    <div class="col-md-6 col-xl-4">
+
+        <div class="card app-card-hover h-100 border-0 shadow-sm">
+
+            <div class="card-body p-4 d-flex flex-column">
+
+                <!-- Название заказа -->
+                <div class="d-flex justify-content-between align-items-start mb-3">
+
+                    <div>
+                        <div class="app-label mb-1">
+                            ЗАКАЗ №{{ s.pk }}
+                        </div>
+
+                        <h5 class="fw-bold mb-0 text-break">
+                            {{ s.name_order }}
+                        </h5>
+                    </div>
+
+                    <div class="app-icon-box bg-primary-subtle text-primary">
+                        <i class="bi bi-bag-check"></i>
+                    </div>
+
+                </div>
+
+                <!-- Цена -->
+                <div class="mb-3">
+                    <div class="text-body-secondary small mb-1">
+                        Стоимость заказа
+                    </div>
+
+                    <div class="fs-3 fw-bold text-primary">
+                        {{ s.price }} сом
+                    </div>
+                </div>
+
+                <!-- Адрес -->
+                <div class="bg-body-tertiary rounded-3 p-3 mb-3">
+                    <div class="text-body-secondary small mb-2">
+                        <i class="bi bi-geo-alt-fill text-primary me-1"></i>
+                        Адрес доставки
+                    </div>
+
+                    <div class="fw-medium">
+                        {{ s.delivery_address }}
+                    </div>
+                </div>
+
+                <!-- Статус -->
+                <div class="mb-4">
+                    <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">
+                        <i class="bi bi-clock-history me-1"></i>
+                        Активный заказ
+                    </span>
+                </div>
+
+                <!-- Кнопка -->
+                <a href="{% url 'order_detail' s.pk %}"
+                   class="btn btn-primary w-100 mt-auto">
+
+                    Подробнее о заказе
+                    <i class="bi bi-arrow-right ms-2"></i>
+
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body text-center py-5">
+
+        <i class="bi bi-inbox text-body-secondary"
+           style="font-size: 55px;"></i>
+
+        <h4 class="fw-bold mt-3">Нет заказов</h4>
+
+        <p class="text-body-secondary mb-0">
+            Пока нет заказов для отображения.
+        </p>
+
+    </div>
+</div>
+
+{% endif %}
+
+{% endblock %}

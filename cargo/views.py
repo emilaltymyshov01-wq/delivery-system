@@ -168,6 +168,8 @@ def complete_order(request):
     return redirect('order_detail', pk=order.pk)
 
 
+
+
 def register(request):
     if request.method == "GET":    
         return render(request, "register.html")
@@ -181,19 +183,41 @@ def register(request):
         return render(request, "register.html")
     
     
+    
+
+
 def search(request):
-    
+
     if request.method == "GET":
-        return render(request, "search.html")   
-    
+        return render(request, "search.html")
+
     elif request.method == "POST":
-        search1 = request.POST.get("search")
+
+        search1 = request.POST.get("search", "").strip()
+
         if search1 == "":
-            return render(request, "search.html", {'Error': 'Введите поиск'}) 
-        orders = Order.objects.filter(name_order__icontains = search1)
-        if not orders:
-            return render(request, "search.html", {'Error': 'Таких заказов нет!'}) 
-        return render(request, "search.html", {'orders': orders}) 
+            return render(request, "search.html", {
+                'Error': 'Введите поиск'
+            })
+
+        orders = Order.objects.filter(
+            is_delivered=False,
+            name_order__icontains=search1
+        )
+
+        if not orders.exists():
+            return render(request, "search.html", {
+                'Error': 'Таких заказов нет!'
+            })
 
 
+        if orders.count() == 1:
+            return redirect('order_detail', pk=orders.first().pk)
+
+
+        return render(request, "search.html", {
+            'orders': orders
+        })
+        
+        
 # Create your views here.
